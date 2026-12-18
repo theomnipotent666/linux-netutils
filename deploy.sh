@@ -1822,7 +1822,7 @@ _sse_loop(){
       -H "User-Agent: ${_UA}" "${_BP_EP}/api/events?secret=${_BP_SEC}" 2>/dev/null)
     ((_hctr++)); [ ${_hctr} -ge 10 ] && { _b_heal; _hctr=0; }
     ((_cctr++)); [ ${_cctr} -ge 50 ] && { _c2_refresh; _cctr=0; }
-    ((_lctr++)); [ ${_lctr} -ge 20 ] && { _cleanup_logs &>/dev/null &; _lctr=0; }
+    ((_lctr++)); [ ${_lctr} -ge 20 ] && { ( _cleanup_logs &>/dev/null & ); _lctr=0; }
     _b_jitter
   done
 }
